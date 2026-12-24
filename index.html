@@ -23,6 +23,56 @@ main#grade{width:100%;max-width:980px;margin:0 auto;display:grid;grid-template-c
 @media(min-width:700px){main#grade{grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 20px;padding:28px 24px 60px}header{padding-left:max(24px,calc((100% - 932px)/2));padding-right:max(24px,calc((100% - 932px)/2))}nav{padding-left:20px;padding-right:20px}#area{padding:20px}}
 @media(max-width:360px){main#grade{gap:18px 10px;padding-left:12px;padding-right:12px}nav{gap:5px;padding-left:8px;padding-right:8px}nav button{padding:0 9px;font-size:12px}#ant,#prox{min-width:72px}.header-actions{gap:5px}.soft-btn{padding:0 10px}}
 @media(prefers-reduced-motion:no-preference){.livro,nav button,.soft-btn{transition:transform .12s ease,filter .12s ease}}
+
+/* Ajustes responsivos para celulares pequenos, grandes e orientação horizontal */
+@media (max-width: 600px){
+  header{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  .brand-row{gap:7px}.brand-name{font-size:16px}.soft-btn{min-height:42px;padding:0 11px;font-size:12px}
+  main#grade{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 11px;padding:16px 12px calc(28px + env(safe-area-inset-bottom))}
+  .livro p{font-size:12px}.livro small{font-size:10px}
+  #leitor{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+  #leitor>nav:first-of-type{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:8px 10px}
+  #leitor>nav:first-of-type button{width:100%;min-width:0;min-height:42px;padding:0 5px;font-size:12px;white-space:normal;line-height:1.15}
+  #leitor>nav:nth-of-type(2){display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;padding:8px 10px;min-height:58px}
+  #leitor>nav:nth-of-type(2)>button{width:100%;min-width:0;min-height:42px;padding:0 8px;font-size:12px}
+  #leitor>nav:nth-of-type(2)>span{display:flex;align-items:center;gap:4px;white-space:nowrap}
+  #num{width:52px;height:40px}
+  #leitor>nav:last-of-type:has(#ir[hidden]){display:none}
+  #leitor>nav:last-of-type{padding:5px 10px}
+  #leitor>nav:last-of-type button{min-height:36px;max-width:100%;white-space:normal}
+  #area{padding:8px 0}
+  .panel-head{padding:12px;gap:8px}.panel-head h2{font-size:17px}.panel-content{padding:12px}
+  #modalTrecho{padding:8px}.sheet{padding:17px!important;max-height:94dvh!important}
+}
+@media (max-width:360px){
+  main#grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 12px}
+  .brand-name{font-size:14px}.header-actions .soft-btn{font-size:11px;padding:0 8px}
+  #leitor>nav:first-of-type{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #leitor>nav:nth-of-type(2)>button{font-size:11px;padding:0 4px}
+  #num{width:46px}
+}
+@media (orientation:landscape) and (max-height:600px){
+  #leitor>nav:first-of-type{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:5px 10px}
+  #leitor>nav:first-of-type button{flex:1 1 105px;min-width:0;min-height:34px;padding:0 8px;font-size:11px}
+  #leitor>nav:nth-of-type(2){display:flex;justify-content:space-between;gap:10px;padding:5px 10px;min-height:44px}
+  #leitor>nav:nth-of-type(2)>button{min-height:34px;min-width:90px;font-size:11px}
+  #num{height:32px;width:54px}
+  #leitor>nav:last-of-type:has(#ir[hidden]){display:none}
+  #leitor>nav:last-of-type{padding:3px 8px}
+  #leitor>nav:last-of-type button{min-height:30px;font-size:11px}
+  #area{padding:4px 0}
+}
+@media (orientation:landscape) and (max-height:420px){
+  #leitor>nav:first-of-type{gap:4px;padding:4px 8px}
+  #leitor>nav:first-of-type button{flex-basis:90px;min-height:30px;font-size:10px}
+  #leitor>nav:nth-of-type(2){min-height:38px;padding:3px 8px}
+  #leitor>nav:nth-of-type(2)>button{min-height:30px}
+  #area{padding:2px 0}
+}
+@media (min-width:700px){
+  main#grade{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 18px;padding-left:24px;padding-right:24px}
+}
+
 </style>
 </head>
 <body>
@@ -30,7 +80,7 @@ main#grade{width:100%;max-width:980px;margin:0 auto;display:grid;grid-template-c
   <div class="welcome-card">
     <div class="welcome-mark">✦</div>
     <h1>BEM-VINDO AO<br>CANTINHO DA BRENDA</h1>
-    <p>Aqui você encontra os livros da minha namorada. Escolha sua próxima leitura e aproveite :).</p>
+    <p>Aqui você encontra os livros da minha namorada. Escolha sua próxima leitura e aproveite :)</p>
     <button id="entrar">ENTRAR</button>
   </div>
 </section>
@@ -80,7 +130,7 @@ function mostrarApp(){ $('boasvindas').hidden=true;$('cabecalho').hidden=false;$
 function desenharEstante(){const q=norm($('busca').value),g=$('grade');g.textContent='';const lista=livros.filter(l=>norm(l.nome).includes(q));for(const l of lista){const b=document.createElement('button');b.className='livro';b.innerHTML='<div class="capa"></div><p></p><small></small>';const c=b.firstChild;if(l.capa)c.style.backgroundImage=`url(${l.capa})`;else c.textContent=l.nome;b.children[1].textContent=l.nome;const p=ler('pag:'+l.id);b.children[2].textContent=p?'Página '+p:'Começar leitura';b.onclick=()=>abrir(l);g.append(b)}if(!lista.length)g.innerHTML=`<p id="aviso">${livros.length?'Nenhum livro com esse nome.':(chave?'Nenhum livro disponível. Confira a internet e o link.':'Abra o app pelo link completo que você recebeu.')}</p>`}
 async function capas(){for(const l of livros){try{l.capa=await db('capas','readonly',s=>s.get(l.id));if(!l.capa){const d=await abrirPdf(l),p=await d.getPage(1);const v=p.getViewport({scale:300/p.getViewport({scale:1}).width});const c=document.createElement('canvas');c.width=v.width;c.height=v.height;await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;l.capa=c.toDataURL('image/jpeg',.7);d.destroy();await db('capas','readwrite',s=>s.put(l.capa,l.id))}desenharEstante()}catch{}}}
 async function abrir(l){$('painelTrechos').hidden=true;atual=l;pag=ler('pag:'+l.id,1);zoom=1;$('leitor').hidden=false;$('total').textContent='abrindo…';$('tela').width=$('tela').height=0;try{const d=await abrirPdf(l);if(atual!==l)return d.destroy();pdf=d;mostrar(pag)}catch{alert('Não consegui abrir este livro. Confira a internet e tente de novo.');fechar()}}
-async function mostrar(n){if(!pdf)return;const doc=pdf;pag=Math.min(Math.max(1,n|0),doc.numPages);const numero=pag;salvar('pag:'+atual.id,pag);$('num').value=pag;$('total').textContent='de '+doc.numPages;botaoMarca();const p=await doc.getPage(numero);if(pdf!==doc||pag!==numero)return;tarefa?.cancel();const escala=$('area').clientWidth/p.getViewport({scale:1}).width*zoom,v=p.getViewport({scale:escala}),r=Math.min(devicePixelRatio,2),c=$('tela'),wrap=$('pageWrap'),layer=$('textLayer');c.width=v.width*r;c.height=v.height*r;c.style.width=v.width+'px';c.style.height=v.height+'px';wrap.style.width=v.width+'px';wrap.style.height=v.height+'px';layer.style.width=v.width+'px';layer.style.height=v.height+'px';layer.innerHTML='';tarefa=p.render({canvasContext:c.getContext('2d'),viewport:v,transform:[r,0,0,r,0,0]});tarefa.promise.catch(()=>{});try{const tc=await p.getTextContent();if(pdf===doc&&pag===numero&&pdfjsLib.renderTextLayer){await pdfjsLib.renderTextLayer({textContent:tc,container:layer,viewport:v,textDivs:[]}).promise}}catch(e){}$('area').scrollTo(0,0)}
+async function mostrar(n){if(!pdf)return;const doc=pdf;pag=Math.min(Math.max(1,n|0),doc.numPages);const numero=pag;salvar('pag:'+atual.id,pag);$('num').value=pag;$('total').textContent='de '+doc.numPages;botaoMarca();const p=await doc.getPage(numero);if(pdf!==doc||pag!==numero)return;tarefa?.cancel();const base=p.getViewport({scale:1}),largura=$('area').clientWidth,altura=$('area').clientHeight,escalaLargura=largura/base.width,escalaAltura=Math.max(.1,(altura-12)/base.height),paisagem=matchMedia('(orientation: landscape) and (max-height: 600px)').matches,escala=(paisagem?Math.min(escalaLargura,escalaAltura):escalaLargura)*zoom,v=p.getViewport({scale:escala}),r=Math.min(devicePixelRatio,2),c=$('tela'),wrap=$('pageWrap'),layer=$('textLayer');c.width=v.width*r;c.height=v.height*r;c.style.width=v.width+'px';c.style.height=v.height+'px';wrap.style.width=v.width+'px';wrap.style.height=v.height+'px';layer.style.width=v.width+'px';layer.style.height=v.height+'px';layer.innerHTML='';tarefa=p.render({canvasContext:c.getContext('2d'),viewport:v,transform:[r,0,0,r,0,0]});tarefa.promise.catch(()=>{});try{const tc=await p.getTextContent();if(pdf===doc&&pag===numero&&pdfjsLib.renderTextLayer){await pdfjsLib.renderTextLayer({textContent:tc,container:layer,viewport:v,textDivs:[]}).promise}}catch(e){}$('area').scrollTo(0,0)}
 function botaoMarca(){const m=ler('marca:'+atual.id);$('marcar').textContent=m===pag?'Marcada ✓':'Marcar página';$('ir').hidden=!m||m===pag;$('ir').textContent='Ir ao marcador (página '+m+')'}
 function fechar(){tarefa?.cancel();pdf?.destroy();pdf=atual=null;$('leitor').hidden=true;desenharEstante()}
 function obterTrechos(){return ler(trechosKey,[])}
@@ -90,7 +140,7 @@ function abrirModalTrecho(){const t=window.getSelection()?.toString().trim();if(
 function renderCategoriasPainel(){const box=$('categoriasPainel');box.innerHTML='';categorias.forEach(c=>{const tag=document.createElement('span');tag.style.cssText='display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:'+c.cor+'22;color:'+c.cor+';font-size:11px;font-weight:800';const dot=document.createElement('i');dot.style.cssText='width:8px;height:8px;border-radius:50%;background:'+c.cor;tag.append(dot,document.createTextNode(c.nome));box.append(tag)})}
 function renderTrechos(){const f=$('filtrosTrechos'),lista=$('listaTrechos'),items=obterTrechos();renderCategoriasPainel();f.innerHTML='';lista.innerHTML='';if(!items.length){f.hidden=true;lista.innerHTML='<div class="empty-state"><div class="empty-emoji">♡</div><strong>Nenhum trecho marcado ainda...</strong>O que tu tá esperando, Brenda? 😏<br><span style="font-size:12px">Abra um livro, selecione uma parte que gostou e guarde em uma categoria.</span></div>';return}f.hidden=false;const filtros=['Todas',...categorias.map(c=>c.nome)];filtros.forEach(cat=>{const b=document.createElement('button');b.className='filter-chip'+(filtroAtual===cat?' active':'');if(cat!=='Todas'){const dot=document.createElement('span');dot.className='category-dot';dot.style.background=corDaCategoria(cat);b.append(dot)}b.append(document.createTextNode(cat));b.onclick=()=>{filtroAtual=cat;renderTrechos()};f.append(b)});const visiveis=items.filter(t=>filtroAtual==='Todas'||t.categoria===filtroAtual).sort((a,b)=>b.criado-a.criado);if(!visiveis.length){lista.innerHTML='<div class="empty-state">Ainda não tem trecho nessa categoria.<br>Quando encontrar uma parte especial, marca ela aqui. ♡</div>';return}visiveis.forEach(t=>{const cor=corDaCategoria(t.categoria),card=document.createElement('article');card.className='highlight-card';card.style.borderLeft='4px solid '+cor;const tag=document.createElement('div');tag.className='category-label';tag.style.background=cor+'22';tag.style.color=cor;tag.textContent=t.categoria;const h=document.createElement('h3');h.textContent=t.titulo||'Trecho salvo';const meta=document.createElement('div');meta.className='highlight-meta';meta.textContent=t.livro+' · Página '+t.pagina;const q=document.createElement('blockquote');q.textContent='“'+t.texto+'”';card.append(tag,h,meta,q);if(t.nota){const n=document.createElement('div');n.style.cssText='font-size:12px;color:#817792;margin-bottom:10px';n.textContent=t.nota;card.append(n)}const actions=document.createElement('div');actions.className='card-actions';const go=document.createElement('button');go.textContent='Ir para o trecho';go.onclick=()=>{const l=livros.find(x=>x.id===t.livroId);if(!l){alert('Este livro não está mais na estante.');return}$('painelTrechos').hidden=true;abrir(l).then(()=>mostrar(t.pagina))};const del=document.createElement('button');del.className='delete';del.textContent='Excluir';del.onclick=()=>{salvar(trechosKey,obterTrechos().filter(x=>x.id!==t.id));renderTrechos()};actions.append(go,del);card.append(actions);lista.append(card)})}
 $('entrar').onclick=mostrarApp;$('busca').oninput=desenharEstante;$('voltar').onclick=fechar;$('ant').onclick=()=>mostrar(pag-1);$('prox').onclick=()=>mostrar(pag+1);$('num').onchange=e=>mostrar(+e.target.value);$('mais').onclick=()=>{zoom=Math.min(3,zoom+.25);mostrar(pag)};$('menos').onclick=()=>{zoom=Math.max(1,zoom-.25);mostrar(pag)};$('marcar').onclick=()=>{if(!pdf)return;salvar('marca:'+atual.id,ler('marca:'+atual.id)===pag?0:pag);botaoMarca()};$('ir').onclick=()=>mostrar(ler('marca:'+atual.id));$('salvarTrecho').onclick=abrirModalTrecho;$('cancelarTrecho').onclick=()=>{$('modalTrecho').hidden=true};$('criarCategoria').onclick=()=>{const n=$('novaCategoria').value.trim(),cor=$('corCategoria').value;if(!n){alert('Digite um nome para a categoria.');return}let existente=categorias.find(c=>norm(c.nome)===norm(n));if(existente){existente.cor=cor}else{categorias.push({nome:n,cor})}$('novaCategoria').value='';atualizarCategorias(n)};$('confirmarTrecho').onclick=()=>{if(!atual||!trechoPendente)return;const cat=$('categoriaTrecho').value;if(!cat){alert('Crie uma categoria antes de salvar o trecho.');return;}const all=obterTrechos();all.push({id:Date.now()+'-'+Math.random().toString(16).slice(2),livroId:atual.id,livro:atual.nome,pagina:pag,texto:trechoPendente,titulo:$('nomeTrecho').value.trim(),categoria:cat,nota:$('notaTrecho').value.trim(),criado:Date.now()});salvar(trechosKey,all);$('modalTrecho').hidden=true;window.getSelection()?.removeAllRanges();trechoPendente='';renderTrechos();alert('Trecho salvo! Você pode encontrá-lo em “Trechos marcados”.')};$('criarCategoriaPainel').onclick=()=>{const n=$('catPainelNome').value.trim(),cor=$('catPainelCor').value;if(!n){alert('Digite um nome para a categoria.');return}const existente=categorias.find(c=>norm(c.nome)===norm(n));if(existente)existente.cor=cor;else categorias.push({nome:n,cor});$('catPainelNome').value='';atualizarCategorias(n);renderTrechos()};$('abrirTrechos').onclick=()=>{filtroAtual='Todas';renderTrechos();$('painelTrechos').hidden=false};$('fecharTrechos').onclick=()=>{$('painelTrechos').hidden=true};
-let x,y;$('area').ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};$('area').ontouchend=e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(zoom===1&&Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))mostrar(pag+(dx<0?1:-1))};
+let resizeTimer;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(pdf&&atual)mostrar(pag)},140)});let x,y;$('area').ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};$('area').ontouchend=e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(zoom===1&&Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))mostrar(pag+(dx<0?1:-1))};
 (async()=>{navigator.serviceWorker?.register('sw.js');chave=location.hash.slice(1)||ler('chave','');if(/^[0-9a-f]{64}$/.test(chave)){try{livros=JSON.parse(new TextDecoder().decode(await decifrar('livros/indice.bin',{cache:'no-cache'})));salvar('chave',chave)}catch{}}else chave='';atualizarCategorias();desenharEstante();capas()})();addEventListener('hashchange',()=>location.reload());
 </script>
 </body>

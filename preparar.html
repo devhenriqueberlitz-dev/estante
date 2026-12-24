@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Preparar livros</title>
+<style>body{font:16px system-ui;max-width:600px;margin:30px auto;padding:0 16px}input,button{font:inherit;margin:6px 0;padding:8px;width:100%;box-sizing:border-box}a{display:block;margin:4px 0}</style></head><body>
+<h1>Preparar livros</h1>
+<p>Selecione <b>todos</b> os PDFs que devem aparecer na estante.</p>
+<input id="arq" type="file" accept=".pdf" multiple>
+<input id="chave" placeholder="Chave anterior (deixe vazio na primeira vez)">
+<input id="site" placeholder="https://SEU-USUARIO.github.io/estante/">
+<button id="ok">Preparar</button>
+<div id="saida"></div>
+<script>
+const $=id=>document.getElementById(id),hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const txt=s=>new TextEncoder().encode(s);
+$('ok').onclick=async()=>{
+  const files=[...$('arq').files],s=$('saida');
+  let c=$('chave').value.trim().split('#').pop();
+  if(!files.length){s.textContent='Selecione os PDFs.';return}
+  if(c&&!/^[0-9a-f]{64}$/.test(c)){s.textContent='Chave inválida.';return}
+  c=c||hex(crypto.getRandomValues(new Uint8Array(32)));
+  const k=await crypto.subtle.importKey('raw',new Uint8Array(c.match(/../g).map(x=>parseInt(x,16))),'AES-GCM',false,['encrypt']);
+  s.textContent='';
+  const baixar=async(nome,dados)=>{
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const e=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,dados);
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([iv,e]));
+    a.download=nome;a.textContent='Baixar '+nome;s.append(a);
+  };
+  const lista=[];
+  for(const f of files){
+    const id=hex(await crypto.subtle.digest('SHA-256',txt(c+f.name+f.size+f.lastModified))).slice(0,24)+'.livro';
+    lista.push({id,nome:f.name.replace(/\.pdf$/i,'')});
+    await baixar(id,await f.arrayBuffer());
+  }
+  await baixar('indice.bin',txt(JSON.stringify(lista)));
+  const p=document.createElement('p');p.style.wordBreak='break-all';
+  // Normaliza o endereço: garante uma única barra antes do fragmento da chave.
+  let site=$('site').value.trim()||'SEU-SITE/';
+  site=site.replace(/\\/g,'/').replace(/\/+$/,'')+'/';
+  p.textContent='Guarde este link: '+site+'#'+c;s.prepend(p);
+};
+</script></body></html>

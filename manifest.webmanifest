@@ -1,0 +1,9 @@
+{
+  "name": "Cantinho da Brenda",
+  "short_name": "Cantinho",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf8ff",
+  "theme_color": "#8054df",
+  "icons": [{"src": "icon.png", "sizes": "192x192", "type": "image/png"}]
+}
